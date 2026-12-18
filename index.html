@@ -3588,7 +3588,7 @@ const vetOptDates = o => { const n = o === 'Last 14 days' ? 14 : o === 'Last 30 
 function n2Vet() {
   const cur = false;   // this prototype: Vet Brief entry = Revised selector (Last 7 days + date below) and dropdown (3 plain options, per Figma 'Vet Brief Dropdown'). Was: Current design keeps the previous dropdown: one-line selector, plain options incl. Custom dates, no date hints
   if (!cur && VET_OPT === 'Custom dates') VET_OPT = 'Last 7 days';
-  return '<div class="rp-vet n2-vet' + (cur ? ' cur' : '') + '"><div class="t"><b>Vet Brief</b><span>Share Archie’s trend and logs to your vet.</span></div><div class="r"><button class="rp-sel" data-vetsel><img src="' + N2 + 'cal_dark.svg' + '" alt="" width="24" height="24"><span class="sel-tx"><b>' + VET_OPT + '</b>' + (cur ? '' : '<small>' + vetOptDates(VET_OPT) + '</small>') + '</span><svg class="sel-ud" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#434343" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4"/></svg></button><button class="rp-gen" data-vetgen>Generate</button></div>' +
+  return '<div class="rp-vet n2-vet' + (cur ? ' cur' : '') + '"><div class="t"><b>Health Brief</b><span>Share Archie’s trend and logs to your vet.</span></div><div class="r"><button class="rp-sel" data-vetsel><img src="' + N2 + 'cal_dark.svg' + '" alt="" width="24" height="24"><span class="sel-tx"><b>' + VET_OPT + '</b>' + (cur ? '' : '<small>' + vetOptDates(VET_OPT) + '</small>') + '</span><svg class="sel-ud" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#434343" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4"/></svg></button><button class="rp-gen" data-vetgen>Generate</button></div>' +
     (VET_OPT === 'Custom dates' ? cdMarkup() : '') + '<div class="n2-dd">' + (cur ? VET_OPTS_CUR : VET_OPTS).map(o => '<button class="' + (o === VET_OPT ? 'sel' : '') + '" data-vetopt="' + o + '"><span>' + o + '</span>' + '' + '</button>').join('') + '</div><img class="vsp" src="' + N2 + 'fig_star2.svg" alt=""></div>';
 }
 // ── Health Log sheet ──
@@ -4145,7 +4145,7 @@ function vbBChart(D, m, idx) {   // responsive: the plot fills the card (30px ax
 }
 function vbB(D, per) {
   const n = D.n, dd = vbBd, yr = D.e.getFullYear();
-  document.getElementById('vb-h3').textContent = 'Vet Brief';
+  document.getElementById('vb-h3').textContent = 'Health Brief';
   document.getElementById('vb-dt2').innerHTML = '<img src="' + N2 + 'cal_blue.svg" alt=""><b>' + dd(D.s) + ' - ' + dd(D.e) + ', ' + yr + '</b>';
   const pet = '<div class="vbB-pet"><div class="ph"><img src="' + N2 + 'vb_archie.jpg" alt="Archie"></div><div><b class="nm">Archie</b><div class="mt"><span>Maltipoo</span><i></i><span>2y 3m</span><i></i><span>4.0 kg</span></div></div></div>';
   const M = D.trends.map(([t, ar, r, txt], i) => {   // same rows Design A shows
@@ -4174,9 +4174,9 @@ function vbB(D, per) {
   if (walks.length) logs.push('<b>Shorter walk' + (walks.length > 1 ? 's' : '') + '</b> on ' + dl(walks.map(x => dd(x.dt))) + '.');
   inP.filter(x => x.k === 'meds' || x.k === 'note' || (x.k === 'other' && !/walk/i.test(x.t))).forEach(x => logs.push('<b>' + (x.k === 'meds' ? 'Meds' : x.k === 'note' ? 'Note' : 'Observed') + '</b> ' + hlEsc(val(x)) + ' on ' + dd(x.dt) + '.'));
   if (!logs.length) logs.push('No health logs in this period.');
-  const ask = '<div class="vbB-ask"><section><h4>Furbo’s observations</h4><ul>' + M.map(li).join('') +
+  const ask = '<div class="vbB-ask"><section><h4>Furbo’s observation</h4><ul>' + M.map(li).join('') +
     '<li><span><b>Scratching detected ' + scr + ' times </b>' + (n >= 30 ? 'this month.' : 'in the last ' + n + ' days.') + '</span></li></ul></section>' +
-    '<section><h4>My logged observations</h4><ul>' + logs.map(x => '<li><span>' + x + '</span></li>').join('') + '</ul></section>' +
+    '<section><h4>My observation log</h4><ul>' + logs.map(x => '<li><span>' + x + '</span></li>').join('') + '</ul></section>' +
     '<small>Based on Furbo detections and health logs.</small></div>';
   const card = (m, i, gap, hh) => '<div class="vbB-card"><div class="hd"><b>' + m.t + '</b><span><strong>' + m.avg + '</strong><em>times/day avg.</em></span></div>' + vbBChart(D, m, i) + '</div>';
   const cards = '<div class="vbB-cards">' + M.map((m, i) => card(m, i, i ? 12 : 4, i < 2 ? 22 : 18)).join('') + '</div>';
@@ -4186,7 +4186,7 @@ function vbR2(D, per) {
   if (VB_DESIGN === 'B') return vbB(D, per);   // Design B: revised 7-day Vet Brief
   const MO = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'Jun.', 'Jul.', 'Aug.', 'Sep.', 'Oct.', 'Nov.', 'Dec.'];
   const rng = vbRng(D.s, D.e);
-  document.getElementById('vb-h3').textContent = 'Vet Brief';
+  document.getElementById('vb-h3').textContent = 'Health Brief';
   document.getElementById('vb-dt2').innerHTML = '<img src="' + N2 + 'cal_blue.svg" alt=""><b>' + rng + '</b>';
   const pet = '<div class="vb-pet"><div class="ph"><img src="' + N2 + 'vb_archie.jpg" alt="Archie"></div><div class="inf"><div class="g1"><b class="nm">Archie</b><div class="mt"><span>Maltipoo</span><i></i><span>2y 3m</span><i></i><span>4.2 kg</span></div></div><div class="g2"><p><b>Health:</b> Allergies, scratching furniture, urinary tract issues</p><p><b>Dietary:</b> Dry food</p></div></div></div>';
   const trends = vbTrends3(D);
@@ -4297,7 +4297,7 @@ function setupHealthSheets() {
   document.getElementById('screen').insertAdjacentHTML('beforeend',
     '<div class="sh2" id="hl-sheet" aria-hidden="true"><div class="sc" data-hl-close></div><div class="pane"><div class="pane-h"><div class="hh"><button class="hb" data-hl-close aria-label="Back"><img src="' + N2 + 'back.svg" alt=""></button><h3>Health Log</h3><button class="hs" data-save>Save</button></div><div class="hd" id="hl-date"></div></div><div class="pane-b hl-b" id="hl-body"></div>' +
     '<div class="hl-kp" id="hl-kp">' + hlKeypad() + '</div><div class="hl-qw" id="hl-qw"></div></div></div>' +
-    '<div class="sh2" id="vb-sheet" aria-hidden="true"><div class="sc" data-vb-close></div><div class="pane"><div class="pane-h vb-h"><div class="hh2"><h3 id="vb-h3">Archie’s Vet Brief</h3><button class="hx" data-vb-close aria-label="Close"><img src="' + N2 + 'close.svg" alt=""></button></div><div class="vb-dt2" id="vb-dt2"></div></div><div class="pane-b vb-b" id="vb-body"></div>' +
+    '<div class="sh2" id="vb-sheet" aria-hidden="true"><div class="sc" data-vb-close></div><div class="pane"><div class="pane-h vb-h"><div class="hh2"><h3 id="vb-h3">Health Brief</h3><button class="hx" data-vb-close aria-label="Close"><img src="' + N2 + 'close.svg" alt=""></button></div><div class="vb-dt2" id="vb-dt2"></div></div><div class="pane-b vb-b" id="vb-body"></div>' +
     '<div class="vb-f"><button class="b1" data-vb-share>Share</button><button class="b2" data-vb-dl>Download</button></div></div></div>');
   const hl = document.getElementById('hl-sheet');
   hl.addEventListener('click', e => {
