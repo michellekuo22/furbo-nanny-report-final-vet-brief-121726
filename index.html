@@ -3542,10 +3542,10 @@ const dnum = (d, off) => { const dt = new Date(2026, RPM, +d - off); return ['Ja
 let HL_OPT = 'D';   // DRAFT: where the single "edit health log" control sits (A = title row icon, B = "Logged today" row icon, C = Edit pill)
 function n2Bar() {   // Revised: new Figma Chatbar + new Nanny avatar; Current: the original (softer-gradient) bar
   if (PAGE_DESIGN !== 'B') return n2BarOld();
-  return '<div class="n2-bar v2" role="button" tabindex="0" aria-label="Log Archie’s health with Nanny" data-open-nanny><span class="at"><img src="assets/n2_attach2.svg" alt=""></span><span class="ph">Log Archie’s health with Nanny!</span><span class="av2"><img class="face" src="assets/n2_nanny_avatar2.png" alt=""><i class="ey e1"><img src="assets/n2_eye_modi.png" alt=""></i><i class="ey e2"><img src="assets/n2_eye_modi.png" alt=""></i></span></div>';
+  return '<div class="n2-bar v2" role="button" tabindex="0" aria-label="Add a health note" data-open-nanny><span class="at"><img src="assets/n2_attach2.svg" alt=""></span><span class="ph">Add a health note</span><span class="av2"><img class="face" src="assets/n2_nanny_avatar2.png" alt=""><i class="ey e1"><img src="assets/n2_eye_modi.png" alt=""></i><i class="ey e2"><img src="assets/n2_eye_modi.png" alt=""></i></span></div>';
 }
 function n2BarOld() {   // Figma "Nanny Report_A_Final": chat bar with a gradient glow, paperclip, placeholder and the Nanny avatar
-  return '<div class="n2-bar" role="button" tabindex="0" aria-label="Log Archie’s health with Nanny" data-open-nanny><span class="at"><img src="assets/attach.svg" alt=""></span><span class="ph">Log Archie’s health with Nanny!</span><i class="av"><img src="assets/nanny_idle.webp" alt=""></i></div>';
+  return '<div class="n2-bar" role="button" tabindex="0" aria-label="Add a health note" data-open-nanny><span class="at"><img src="assets/attach.svg" alt=""></span><span class="ph">Add a health note</span><i class="av"><img src="assets/nanny_idle.webp" alt=""></i></div>';
 }
 function n2Banner() {   // banner, exactly as the Figma: gradient, two multiply glows, masked Nanny avatar peeking in, 14px bold white text, 32px arrow
   const A = 'assets/n2/';
