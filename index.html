@@ -1399,9 +1399,8 @@ img { display: block; }
 .vbB-pet .mt i { width: 3px; height: 3px; border-radius: 50%; background: #7C7C7C; }
 .vbB-ask { display: flex; flex-direction: column; gap: 16px; padding: 12px 16px; margin: 0 0 12px; border-radius: 14px; background: #fff; border: 1px solid rgba(79,99,217,.3); }
 .vbB-ask section { display: flex; flex-direction: column; gap: 10px; }
-.vbB-ask h4 { margin: 0; font-size: 16px; line-height: 22px; font-weight: 700; color: #3F52C9; }
-.vbB-ask ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
-.vbB-ask section + section ul { gap: 6px; }
+.vbB-ask h4 { margin: 0; font-size: 16px; line-height: 22px; font-weight: 700; color: #5170D7; }
+.vbB-ask ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .vbB-ask li { display: flex; gap: 6px; font-size: 14px; line-height: 18px; color: #434343; }
 .vbB-ask li::before { content: "•"; flex: none; font-size: 12.5px; line-height: 18px; }
 .vbB-ask li b { font-weight: 700; }
@@ -4153,18 +4152,21 @@ function vbB(D, per) {
     const prev = ar === 'up' ? avg / (1 + pct / 100) : ar === 'down' ? avg / (1 - pct / 100) : avg;
     return { t, ar, pct, avg, prev, series: vbBSeries(n, ar, pct, avg, ['act', 'eat', 'drink', 'bark'][i], Math.round((D.e - new Date(2026, RPM, 0)) / 864e5)) };
   });
-  const dts = (k) => dd(new Date(+D.e - k * 864e5));
-  const T = n >= 30 ? ['whole month', 'this month'] : n >= 14 ? ['over two weeks', 'over the two weeks'] : ['most of the week', 'through the week'];
-  const CTX = { Activity: ['down', n >= 30 ? 'and remained low whole month.' : n >= 14 ? 'and stayed low over two weeks.' : 'and stayed low most of the week.'],
-    Eating: ['down', n >= 30 ? 'since ' + dts(3) + '.' : n >= 14 ? 'since ' + dts(5) + ', mostly at dinner.' : 'since ' + dts(2) + '.'],
-    Drinking: ['up', n >= 30 ? 'consistently this month.' : n >= 14 ? 'steadily over the two weeks.' : 'with a little more each day.'],
-    Barking: ['up', 'and rising since ' + dd(new Date(+D.s + Math.floor(n * .23) * 864e5)) + '.'] };
-  const li = m => {
-    if (!m.ar) return '<li><span><b>' + m.t + ' about the same </b>as usual.</span></li>';
-    const c = CTX[m.t], tail = c && c[0] === m.ar ? c[1] : 'compared with the previous ' + n + ' days.';
-    return '<li><span><b>' + m.t + ' ' + m.ar + ' ' + m.pct + '% </b>' + tail + '</span></li>';
+  // Furbo's observation (Figma "Vet Brief Final"): "change, previous → current avg", then weekly scratching / licking / chewing
+  const fam = n <= 10 ? 7 : n <= 21 ? 14 : 30;
+  const OBS = {   // [% change, previous avg] per row, exactly as in Figma. 7 days only applies to the week ending Dec. 12; other weeks are calculated
+    7: n === 7 && D.e.getMonth() === 11 && D.e.getDate() === 12 ? [[10, 337], [13, 8], [18, 8], [19, 42]] : null,
+    14: n === 14 ? [[7, 330], [8, 8], [16, 8], [18, 39]] : null,
+    30: n === 30 ? [[11, 340], [13, 8], [22, 9], [29, 38]] : null,
+  }[fam];
+  const WK = { 7: [12, 5, 8], 14: [10, 6, 7], 30: [9, 5, 6] }[fam];
+  const li = (m, i) => {
+    if (!m.ar) return '<li><span><b>' + m.t + ' about the same,</b> ' + m.avg + ' times/day avg.</span></li>';
+    const [pct, prev] = OBS ? OBS[i] : [m.pct, Math.round(m.prev)];
+    return '<li><span><b>' + m.t + ' ' + (m.ar === 'up' ? '+' : '-') + pct + '%,</b> ' + prev + ' → ' + m.avg + ' times/day avg.</span></li>';
   };
-  const stool = n <= 10 ? 2 : n <= 21 ? 3 : 5, scr = n <= 10 ? 3 : n <= 21 ? 5 : 8;
+  const weekly = ['Scratching', 'Licking', 'Chewing'].map((t, i) => '<li><span><b>' + t + ',</b> ' + WK[i] + ' times/week avg.</span></li>').join('');
+  const stool = n <= 10 ? 2 : n <= 21 ? 3 : 5;
   const all = neAllNotes(), inP = all.filter(x => x.dt >= D.s && x.dt <= D.e), val = x => x.t.replace(/^[^:]*:\s*/, '');   // the same health-log entries Design A lists as Pet notes
   const logs = [], dl = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0];
   const potty = inP.filter(x => x.k === 'potty' && /soft/i.test(x.t)), wts = all.filter(x => x.k === 'weight' && x.dt <= D.e), walks = inP.filter(x => /walk/i.test(x.t));
@@ -4174,10 +4176,9 @@ function vbB(D, per) {
   if (walks.length) logs.push('<b>Shorter walk' + (walks.length > 1 ? 's' : '') + '</b> on ' + dl(walks.map(x => dd(x.dt))) + '.');
   inP.filter(x => x.k === 'meds' || x.k === 'note' || (x.k === 'other' && !/walk/i.test(x.t))).forEach(x => logs.push('<b>' + (x.k === 'meds' ? 'Meds' : x.k === 'note' ? 'Note' : 'Observed') + '</b> ' + hlEsc(val(x)) + ' on ' + dd(x.dt) + '.'));
   if (!logs.length) logs.push('No health logs in this period.');
-  const ask = '<div class="vbB-ask"><section><h4>Furbo’s observation</h4><ul>' + M.map(li).join('') +
-    '<li><span><b>Scratching detected ' + scr + ' times </b>' + (n >= 30 ? 'this month.' : 'in the last ' + n + ' days.') + '</span></li></ul></section>' +
+  const ask = '<div class="vbB-ask"><section><h4>Furbo’s observation</h4><ul>' + M.map(li).join('') + weekly + '</ul></section>' +
     '<section><h4>My observation log</h4><ul>' + logs.map(x => '<li><span>' + x + '</span></li>').join('') + '</ul></section>' +
-    '<small>Based on Furbo detections and health logs.</small></div>';
+    '<small>' + (fam === 7 ? 'Based on person input and Furbo detections, with trends compared to ' + dd(D.ps) + ' - ' + dd(D.pe) + '.' : 'From Furbo detections and personal input.') + '</small></div>';
   const card = (m, i, gap, hh) => '<div class="vbB-card"><div class="hd"><b>' + m.t + '</b><span><strong>' + m.avg + '</strong><em>times/day avg.</em></span></div>' + vbBChart(D, m, i) + '</div>';
   const cards = '<div class="vbB-cards">' + M.map((m, i) => card(m, i, i ? 12 : 4, i < 2 ? 22 : 18)).join('') + '</div>';
   return pet + ask + cards;
