@@ -4177,7 +4177,7 @@ function vbB(D, per) {
   inP.filter(x => x.k === 'meds' || x.k === 'note' || (x.k === 'other' && !/walk/i.test(x.t))).forEach(x => logs.push('<b>' + (x.k === 'meds' ? 'Meds' : x.k === 'note' ? 'Note' : 'Observed') + '</b> ' + hlEsc(val(x)) + ' on ' + dd(x.dt) + '.'));
   if (!logs.length) logs.push('No health logs in this period.');
   const ask = '<div class="vbB-ask"><section><h4>Furbo’s observation</h4><ul>' + M.map(li).join('') + weekly + '</ul></section>' +
-    '<section><h4>My observation log</h4><ul>' + logs.map(x => '<li><span>' + x + '</span></li>').join('') + '</ul></section>' +
+    '<section><h4>My observation</h4><ul>' + logs.map(x => '<li><span>' + x + '</span></li>').join('') + '</ul></section>' +
     '<small>' + (fam === 7 ? 'Based on person input and Furbo detections, with trends compared to ' + dd(D.ps) + ' - ' + dd(D.pe) + '.' : 'From Furbo detections and personal input.') + '</small></div>';
   const card = (m, i, gap, hh) => '<div class="vbB-card"><div class="hd"><b>' + m.t + '</b><span><strong>' + m.avg + '</strong><em>times/day avg.</em></span></div>' + vbBChart(D, m, i) + '</div>';
   const cards = '<div class="vbB-cards">' + M.map((m, i) => card(m, i, i ? 12 : 4, i < 2 ? 22 : 18)).join('') + '</div>';
